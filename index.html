@@ -90,7 +90,37 @@
       xhr.send(formData);
     });
   };
+window.migrateProperties = async function() {
+  const btn = document.getElementById('migrate-btn');
+  btn.textContent = 'Importing...';
+  btn.disabled = true;
 
+  // Paste your PROPERTIES array from index.html here
+  const PROPERTIES = [/* paste full array from index.html */];
+
+  let count = 0;
+  for (const p of PROPERTIES) {
+    await window.DB.addProperty({
+      status: p.status === 'SOLD' ? 'sold' : 'sale',
+      title: p.headline || '',
+      address: p.address || '',
+      price: p.price || '',
+      beds: parseInt(p.beds) || null,
+      baths: parseInt(p.baths) || null,
+      garage: parseInt(p.cars) || null,
+      floor: p.floorArea || '',
+      land: p.landArea || '',
+      desc: p.description || '',
+      url: p.url || '',
+      imgs: p.images || [],
+      img: (p.images && p.images[0]) || ''
+    });
+    count++;
+    btn.textContent = `Imported ${count}/${PROPERTIES.length}...`;
+  }
+  btn.textContent = `✅ Done! ${count} properties imported.`;
+  window.loadAll();
+};
   // ─── INIT APP ────────────────────────────────────────────────────────
   window.addEventListener("DOMContentLoaded", () => {
     // Check if config is still placeholder
@@ -590,7 +620,18 @@ nav.sidebar-nav { flex: 1; padding: 0 .75rem 1.5rem; }
           </p>
         </div>
       </div>
+
+      <!-- ONE-TIME MIGRATION BUTTON — DELETE AFTER USE -->
+      <div style="margin-top:1.25rem;">
+        <button id="migrate-btn" 
+          onclick="window.migrateProperties()" 
+          style="background:#C4602A;color:#fff;padding:12px 24px;border:none;border-radius:10px;cursor:pointer;font-size:1rem;">
+          🚀 Import All Properties from index.html
+        </button>
+      </div>
+
     </div>
+  </div>
 
     <!-- ══ ACTIVE LISTINGS PAGE ══ -->
     <div class="page" id="page-active">
