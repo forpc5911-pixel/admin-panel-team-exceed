@@ -1332,9 +1332,9 @@ function closeConfirm() {
 async function executeDelete() {
   if (!pendingDelete) return;
   if (!window.DB) { showToast("⚠️ Not connected to Firebase yet.", "error"); return; }
-  closeConfirm();
-  const { type, id } = pendingDelete;
+  const { type, id } = pendingDelete;  // ← read FIRST
   pendingDelete = null;
+  closeConfirm();                       // ← THEN close
 
   try {
     if (type === 'property') {
