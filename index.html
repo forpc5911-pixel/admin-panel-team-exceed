@@ -462,12 +462,26 @@ nav.sidebar-nav { flex: 1; padding: 0 .75rem 1.5rem; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
-  .admin-layout { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
+  .admin-layout { grid-template-rows: auto 1fr; display: flex; flex-direction: column; }
   .main-content { padding: 1.5rem; }
   .stats-row { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .form-group.full { grid-column: 1; }
+  .sidebar {
+  display: flex;
+  flex-direction: row;
+  height: auto;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+}
+.sidebar-logo, .sidebar-badge, .sidebar-footer { display: none; }
+nav.sidebar-nav { display: flex; flex-direction: row; padding: 0; width: 100%; overflow-x: auto; }
+.nav-section { display: none; }
+.nav-item { flex-direction: column; gap: 3px; padding: .6rem .75rem; font-size: .7rem; white-space: nowrap; border-radius: 0; }
+.nav-icon { width: 20px; height: 20px; }
+.nav-count { display: none; }
 }
 </style>
 </head>
